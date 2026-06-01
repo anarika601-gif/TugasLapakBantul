@@ -65,7 +65,7 @@ class BottomNavBar extends StatelessWidget {
           BottomNavigationBarItem(
             icon: Icon(Icons.api_outlined),
             activeIcon: Icon(Icons.api),
-            label: 'API Demo',
+            label: 'API JSON',
           ),
         ],
       ),

@@ -3,6 +3,9 @@ import 'splash_screen.dart';
 import 'login_page.dart';
 import 'register_page.dart';
 import 'main_navigation.dart';
+import 'pbb_page4.dart';
+import 'layanan_keliling3.dart';
+import 'jadwal_layanan_keliling.dart';
 
 void main() {
   runApp(const MyApp());
@@ -27,6 +30,9 @@ class MyApp extends StatelessWidget {
         '/login': (context) => const LoginPage(),
         '/register': (context) => const RegisterPage(),
         '/home': (context) => const MainNavigation(),
+        '/pbb': (context) => const PBBPage(),
+        '/layanan-keliling': (context) => const LayananKelilingPage(),
+        '/jadwal-layanan': (context) => const JadwalLayananKelilingPage(),
       },
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'pbb_page5.dart';
 
 class PBBPage extends StatefulWidget {
   const PBBPage({super.key});
@@ -12,10 +13,11 @@ class _PBBPageState extends State<PBBPage> {
 
   void _searchNOP() {
     if (_nopController.text.isNotEmpty) {
-      Navigator.pushNamed(
+      Navigator.push(
         context,
-        '/pbb-result',
-        arguments: _nopController.text,
+        MaterialPageRoute(
+          builder: (context) => PBBResultPage(nop: _nopController.text),
+        ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(

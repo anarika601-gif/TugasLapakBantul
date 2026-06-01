@@ -1,6 +1,6 @@
-// ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables
-
 import 'package:flutter/material.dart';
+import 'pbb_page4.dart';
+import 'layanan_keliling3.dart';
 
 class HomePage2 extends StatelessWidget {
   const HomePage2({super.key});
@@ -23,10 +23,10 @@ class HomePage2 extends StatelessWidget {
                 ),
               ),
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Column(
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -48,14 +48,10 @@ class HomePage2 extends StatelessWidget {
                     ],
                   ),
                   // Logo LaPak
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.home, size: 30, color: Color(0xFF1E4D7B)),
+                  CircleAvatar(
+                    radius: 25,
+                    backgroundColor: Colors.white,
+                    child: Icon(Icons.receipt_long, size: 30, color: Color(0xFF1B4B7F)),
                   ),
                 ],
               ),
@@ -93,7 +89,10 @@ class HomePage2 extends StatelessWidget {
                                   icon: Icons.description_outlined,
                                   label: 'PBB',
                                   onTap: () {
-                                    Navigator.pushNamed(context, '/pbb');
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => const PBBPage()),
+                                    );
                                   },
                                 ),
                               ),
@@ -144,7 +143,10 @@ class HomePage2 extends StatelessWidget {
                           // Button Layanan Keliling
                           InkWell(
                             onTap: () {
-                              Navigator.pushNamed(context, '/layanan-keliling');
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => const LayananKelilingPage()),
+                              );
                             },
                             borderRadius: BorderRadius.circular(12),
                             child: Container(
@@ -153,15 +155,15 @@ class HomePage2 extends StatelessWidget {
                                 color: const Color(0xFF1B4B7F),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Row(
+                              child: const Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.local_shipping_outlined,
                                     color: Colors.white,
                                     size: 28,
                                   ),
-                                  const SizedBox(width: 12),
-                                  const Expanded(
+                                  SizedBox(width: 12),
+                                  Expanded(
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
@@ -184,7 +186,7 @@ class HomePage2 extends StatelessWidget {
                                       ],
                                     ),
                                   ),
-                                  const Icon(
+                                  Icon(
                                     Icons.arrow_forward_ios,
                                     color: Colors.white,
                                     size: 18,

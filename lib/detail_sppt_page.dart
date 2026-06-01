@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 
 class DetailSpptPage extends StatelessWidget {
-  const DetailSpptPage({super.key});
+  final String nop;
+  final String tahun;
+  final String nama;
+  final String status;
+  
+  const DetailSpptPage({
+    super.key, 
+    required this.nop,
+    required this.tahun,
+    required this.nama,
+    required this.status,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
-    
-    final String nop = args?['nop'] ?? '378429749820294337';
-    final String tahun = args?['tahun'] ?? '2024';
-    final String nama = args?['nama'] ?? 'AHMAD NABIL BAHROIN ROGER SUMATRA';
-    final String status = args?['status'] ?? 'Lunas';
-    
     final bool isLunas = status.toLowerCase() == 'lunas';
 
     return Scaffold(
@@ -24,7 +28,7 @@ class DetailSpptPage extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
-          'detail-sppt',
+          'Detail SPPT',
           style: TextStyle(
             color: Colors.black87,
             fontSize: 16,

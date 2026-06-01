@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'register_page.dart';
+import 'service/api_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -14,6 +16,7 @@ class _LoginPageState extends State<LoginPage> {
   final _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
   bool _rememberMe = false;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -22,16 +25,65 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _login() {
+  Future<void> _login() async {
     if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Login berhasil!'),
-          backgroundColor: Colors.green,
-        ),
-      );
-      Navigator.pushReplacementNamed(context, '/home');
+      setState(() => _isLoading = true);
+      
+      try {
+        final user = await ApiService.login(
+          _emailController.text,
+          _passwordController.text,
+        );
+        
+        if (user != null) {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setBool('isLoggedIn', true);
+          await prefs.setString('userName', user.name);
+          await prefs.setString('userEmail', user.email);
+          
+          if (mounted) {
+            Navigator.pushReplacementNamed(context, '/home');
+          }
+        } else {
+          _showSnackBar('Login gagal! Periksa email dan password Anda.', Colors.red);
+        }
+      } catch (e) {
+        _showSnackBar('Terjadi kesalahan: $e', Colors.red);
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
+      }
     }
+  }
+
+  Future<void> _loginWithGoogle() async {
+    setState(() => _isLoading = true);
+    
+    try {
+      final user = await ApiService.loginWithGoogle();
+      
+      if (user != null) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('isLoggedIn', true);
+        await prefs.setString('userName', user.name);
+        await prefs.setString('userEmail', user.email);
+        
+        if (mounted) {
+          Navigator.pushReplacementNamed(context, '/home');
+        }
+      } else {
+        _showSnackBar('Login Google gagal!', Colors.red);
+      }
+    } catch (e) {
+      _showSnackBar('Terjadi kesalahan: $e', Colors.red);
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  void _showSnackBar(String message, Color color) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: color),
+    );
   }
 
   @override
@@ -147,11 +199,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   TextButton(
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Fitur lupa password sedang dikembangkan'),
-                        ),
-                      );
+                      _showSnackBar('Fitur lupa password sedang dikembangkan', Colors.orange);
                     },
                     style: TextButton.styleFrom(
                       minimumSize: Size.zero,
@@ -173,7 +221,7 @@ class _LoginPageState extends State<LoginPage> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: _login,
+                  onPressed: _isLoading ? null : _login,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF5D69F6),
                     shape: RoundedRectangleBorder(
@@ -181,14 +229,23 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     elevation: 0,
                   ),
-                  child: const Text(
-                    "Masuk",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        )
+                      : const Text(
+                          "Masuk",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -234,12 +291,12 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 20),
               OutlinedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Fitur Google Sign In sedang dikembangkan')),
-                  );
-                },
-                icon: const Icon(Icons.g_mobiledata, size: 24),
+                onPressed: _isLoading ? null : _loginWithGoogle,
+                icon: Image.network(
+                  'https://www.google.com/favicon.ico',
+                  height: 20,
+                  width: 20,
+                ),
                 label: const Text("Masuk dengan Google"),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(double.infinity, 50),

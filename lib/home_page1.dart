@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'pbb_page4.dart';
 import 'layanan_keliling3.dart';
+import 'profile_page.dart';
 
 class HomePage1 extends StatelessWidget {
   const HomePage1({super.key});
@@ -12,7 +13,7 @@ class HomePage1 extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // Header dengan nama "Beranda"
+            // Header dengan nama "Beranda" dan Profil
             Container(
               color: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -28,17 +29,15 @@ class HomePage1 extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Klik tab Profil di bagian bawah'),
-                          duration: Duration(seconds: 2),
-                        ),
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const ProfilePage()),
                       );
                     },
-                    child: CircleAvatar(
+                    child: const CircleAvatar(
                       radius: 20,
-                      backgroundColor: Colors.grey[400],
-                      child: const Icon(Icons.person, size: 20, color: Colors.white),
+                      backgroundColor: Color(0xFF1B4B7F),
+                      child: Icon(Icons.person, size: 20, color: Colors.white),
                     ),
                   ),
                 ],
@@ -95,7 +94,7 @@ class HomePage1 extends StatelessWidget {
               ),
             ),
             
-            // Grid Menu - 2 Kolom
+            // Grid Menu - 2 Kolom (8 Menu)
             Expanded(
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -105,6 +104,7 @@ class HomePage1 extends StatelessWidget {
                   crossAxisSpacing: 16,
                   childAspectRatio: 1.1,
                   children: [
+                    // Menu PBB
                     _buildMenuItem(
                       icon: Icons.description,
                       label: 'PBB',
@@ -116,6 +116,7 @@ class HomePage1 extends StatelessWidget {
                         );
                       },
                     ),
+                    // Menu BPHTB
                     _buildMenuItem(
                       icon: Icons.description,
                       label: 'BPHTB',
@@ -124,6 +125,7 @@ class HomePage1 extends StatelessWidget {
                         _showDevelopmentToast(context, 'BPHTB');
                       },
                     ),
+                    // Menu Rekap
                     _buildMenuItem(
                       icon: Icons.description,
                       label: 'Rekap',
@@ -132,6 +134,7 @@ class HomePage1 extends StatelessWidget {
                         _showDevelopmentToast(context, 'Rekap');
                       },
                     ),
+                    // Menu Layanan Keliling
                     _buildMenuItem(
                       icon: Icons.local_shipping,
                       label: 'Layanan Keliling',
@@ -143,6 +146,7 @@ class HomePage1 extends StatelessWidget {
                         );
                       },
                     ),
+                    // Menu Kendaraan
                     _buildMenuItem(
                       icon: Icons.directions_car,
                       label: 'Kendaraan',
@@ -151,6 +155,7 @@ class HomePage1 extends StatelessWidget {
                         _showDevelopmentToast(context, 'Kendaraan');
                       },
                     ),
+                    // Menu Usaha
                     _buildMenuItem(
                       icon: Icons.store,
                       label: 'Usaha',
@@ -159,6 +164,7 @@ class HomePage1 extends StatelessWidget {
                         _showDevelopmentToast(context, 'Usaha');
                       },
                     ),
+                    // Menu Informasi
                     _buildMenuItem(
                       icon: Icons.info,
                       label: 'Informasi',
@@ -167,20 +173,13 @@ class HomePage1 extends StatelessWidget {
                         _showDevelopmentToast(context, 'Informasi');
                       },
                     ),
+                    // Menu Lainnya
                     _buildMenuItem(
                       icon: Icons.apps,
                       label: 'Lainnya',
                       color: const Color(0xFF95A5A6),
                       onTap: () {
                         _showDevelopmentToast(context, 'Lainnya');
-                      },
-                    ),
-                    _buildMenuItem(
-                      icon: Icons.api,
-                      label: 'API Demo',
-                      color: const Color(0xFFE67E22),
-                      onTap: () {
-                        _showDevelopmentToast(context, 'API Demo');
                       },
                     ),
                   ],
@@ -193,6 +192,7 @@ class HomePage1 extends StatelessWidget {
     );
   }
 
+  // Widget untuk membangun menu item
   Widget _buildMenuItem({
     required IconData icon,
     required String label,
@@ -245,6 +245,7 @@ class HomePage1 extends StatelessWidget {
     );
   }
 
+  // Fungsi untuk menampilkan toast fitur dalam pengembangan
   void _showDevelopmentToast(BuildContext context, String feature) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

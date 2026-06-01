@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'service/api_service.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -17,6 +18,7 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _isPasswordVisible = false;
   bool _isKonfirmasiVisible = false;
   bool _agreeTerms = false;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -27,37 +29,48 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
-  void _register() {
+  Future<void> _register() async {
     if (_formKey.currentState!.validate()) {
       if (_passwordController.text != _konfirmasiController.text) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Password tidak cocok!'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        _showSnackBar('Password tidak cocok!', Colors.red);
         return;
       }
       
       if (!_agreeTerms) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Anda harus menyetujui Ketentuan Layanan'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        _showSnackBar('Anda harus menyetujui Ketentuan Layanan', Colors.red);
         return;
       }
       
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Registrasi berhasil! Silakan login.'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      setState(() => _isLoading = true);
       
-      Navigator.pop(context);
+      try {
+        final user = await ApiService.register(
+          _namaController.text,
+          _emailController.text,
+          _passwordController.text,
+        );
+        
+        if (user != null) {
+          _showSnackBar('Registrasi berhasil! Silakan login.', Colors.green);
+          
+          if (mounted) {
+            Navigator.pop(context);
+          }
+        } else {
+          _showSnackBar('Registrasi gagal! Silakan coba lagi.', Colors.red);
+        }
+      } catch (e) {
+        _showSnackBar('Terjadi kesalahan: $e', Colors.red);
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
+      }
     }
+  }
+
+  void _showSnackBar(String message, Color color) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: color),
+    );
   }
 
   @override
@@ -219,21 +232,30 @@ class _RegisterPageState extends State<RegisterPage> {
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
-                    onPressed: _register,
+                    onPressed: _isLoading ? null : _register,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF5D69F6),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      "Daftar Sekarang",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    child: _isLoading
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          )
+                        : const Text(
+                            "Daftar Sekarang",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                   ),
                 ),
                 const SizedBox(height: 20),

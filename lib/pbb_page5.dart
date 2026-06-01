@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'detail_sppt_page.dart';
 
 class PBBResultPage extends StatelessWidget {
-  const PBBResultPage({super.key});
+  final String nop;
+  
+  const PBBResultPage({super.key, required this.nop});
 
   @override
   Widget build(BuildContext context) {
-    final String nop = ModalRoute.of(context)?.settings.arguments as String? ?? '';
-    
     final List<Map<String, dynamic>> spptList = [
       {
         'tahun': 'SPPT 2021',
@@ -104,15 +105,16 @@ class PBBResultPage extends StatelessWidget {
                         statusColor: sppt['statusColor'],
                         nominal: sppt['nominal'],
                         onTap: () {
-                          Navigator.pushNamed(
+                          Navigator.push(
                             context,
-                            '/detail-sppt',
-                            arguments: {
-                              'nop': sppt['nop'],
-                              'tahun': sppt['tahun'].replaceAll('SPPT ', ''),
-                              'nama': sppt['nama'],
-                              'status': sppt['status'],
-                            },
+                            MaterialPageRoute(
+                              builder: (context) => DetailSpptPage(
+                                nop: sppt['nop'],
+                                tahun: sppt['tahun'].replaceAll('SPPT ', ''),
+                                nama: sppt['nama'],
+                                status: sppt['status'],
+                              ),
+                            ),
                           );
                         },
                       ),
@@ -209,7 +211,7 @@ class SPPTCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  "NOP Bumi dan Bangunan",
+                  "NJOP Bumi dan Bangunan",
                   style: TextStyle(
                     color: Colors.black54,
                     fontSize: 13,

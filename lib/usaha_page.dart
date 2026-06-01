@@ -8,17 +8,14 @@ class UsahaPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xfff5f6f8),
       appBar: AppBar(
-        title: const Text(
-          "Usaha",
-          style: TextStyle(color: Colors.black),
-        ),
+        title: const Text("Usaha", style: TextStyle(color: Colors.black)),
         centerTitle: true,
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            Navigator.pop(context);
+            if (Navigator.canPop(context)) Navigator.pop(context);
           },
         ),
       ),
@@ -29,31 +26,21 @@ class UsahaPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
+                // PERBAIKAN: Menggunakan .withValues menggantikan .withOpacity
                 color: const Color(0xFF1B4B7F).withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.store,
-                size: 80,
-                color: Color(0xFF1B4B7F),
-              ),
+              child: const Icon(Icons.store, size: 80, color: Color(0xFF1B4B7F)),
             ),
             const SizedBox(height: 24),
             const Text(
               "Fitur Usaha",
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1B4B7F),
-              ),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1B4B7F)),
             ),
             const SizedBox(height: 8),
             const Text(
               "Fitur ini sedang dalam pengembangan",
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
@@ -67,11 +54,9 @@ class UsahaPage extends StatelessWidget {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF1B4B7F),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text("Notifikasi Saya"),
+              child: const Text("Notifikasi Saya", style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
